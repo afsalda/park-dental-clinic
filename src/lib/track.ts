@@ -64,7 +64,13 @@ export function trackWhatsApp(): void {
 }
 
 /**
- * Fire only after a booking form submission succeeds.
+ * Fire ONLY after a real booking request succeeds server-side (HTTP 2xx from a backend API).
+ * NEVER call this on a toast, on form-submit without a response, or on the "Request a callback"
+ * path unless that path is backed by a real submission API.
+ *
+ * This site currently has NO backend booking API on the callback path. Until one is wired up,
+ * this function must remain uncalled on that path to avoid false conversion signals.
+ *
  * Google event snippet:
  * gtag('event', 'conversion', {
  *   'send_to': 'AW-804627233/bbZkCPKY5ZUdEKHG1v8C',

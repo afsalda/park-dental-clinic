@@ -3,7 +3,11 @@
 import { useState, useEffect, useCallback } from "react";
 import { useBooking } from "../context/BookingContext";
 import { IconTooth, IconCheck, IconChevronLeft, IconChevronRight, IconStethoscope, IconUser, IconCalendar, IconArrowLeft, IconArrowRight } from "./Icons";
-import { trackWhatsApp, trackBookingForm } from "../lib/track";
+import { trackWhatsApp } from "../lib/track";
+// NOTE: trackBookingForm (label bbZkCPKY5ZUdEKHG1v8C) is intentionally NOT imported here.
+// This site has no real backend booking submission on the callback path — it only shows a
+// success toast. The booking conversion must only fire after a verified server-side success.
+// Until a real booking API is wired up, the conversion stays unfired to avoid false signals.
 
 interface ServiceItem {
   label: string;
@@ -104,7 +108,10 @@ export default function BookingModal() {
         window.location.href = url;
       }
     } else if (type === "cb") {
-      trackBookingForm();
+      // IMPORTANT: trackBookingForm() is intentionally NOT called here.
+      // The "Request a callback" path has no real API submission — showing a toast
+      // is not a confirmed booking. Fire the booking conversion (bbZkCPKY5ZUdEKHG1v8C)
+      // only after a real server-side booking request returns a 2xx success response.
       showSuccessToast();
     }
   }, [bkDate, bkSvc, bkDoc, bkTime, patientName, patientPhone, patientNotes, closeBooking, showSuccessToast]);
