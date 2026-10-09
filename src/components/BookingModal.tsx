@@ -3,6 +3,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { useBooking } from "../context/BookingContext";
 import { IconTooth, IconCheck, IconChevronLeft, IconChevronRight, IconStethoscope, IconUser, IconCalendar, IconArrowLeft, IconArrowRight } from "./Icons";
+import { trackWhatsApp, trackBookingForm } from "../lib/track";
 
 interface ServiceItem {
   label: string;
@@ -103,6 +104,7 @@ export default function BookingModal() {
         window.location.href = url;
       }
     } else if (type === "cb") {
+      trackBookingForm();
       showSuccessToast();
     }
   }, [bkDate, bkSvc, bkDoc, bkTime, patientName, patientPhone, patientNotes, closeBooking, showSuccessToast]);
@@ -320,6 +322,7 @@ export default function BookingModal() {
 
   const doWA = () => {
     if (!validateDetails()) return;
+    trackWhatsApp();
     setRedirectType("wa");
   };
 

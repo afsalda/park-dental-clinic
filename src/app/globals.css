@@ -4430,3 +4430,111 @@ vercel-live-feedback,
   position: absolute !important;
   left: -9999px !important;
 }
+
+/* =============================================
+   STICKY BOTTOM BAR  (mobile only, ≤ 767 px)
+   ============================================= */
+.sticky-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 9999;
+  display: flex;
+  box-shadow: 0 -2px 16px rgba(0, 0, 0, 0.18);
+}
+
+/* Hide on desktop */
+@media (min-width: 768px) {
+  .sticky-bar {
+    display: none !important;
+  }
+}
+
+.sticky-bar-call,
+.sticky-bar-whatsapp {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 12px;
+  font-size: 15px;
+  font-weight: 700;
+  font-family: var(--font-heading);
+  text-decoration: none;
+  letter-spacing: 0.01em;
+  transition: filter 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.sticky-bar-call:active,
+.sticky-bar-whatsapp:active {
+  filter: brightness(0.88);
+}
+
+.sticky-bar-call {
+  background: var(--color-primary, #0891b2);
+  color: #fff;
+}
+
+.sticky-bar-whatsapp {
+  background: #25d366;
+  color: #fff;
+}
+
+/* Ensure body content doesn't hide behind the bar on mobile */
+@media (max-width: 767px) {
+  body {
+    padding-bottom: 58px;
+  }
+}
+
+/* =============================================
+   TAP-TO-CALL HERO BUTTON  (elamakkara page)
+   ============================================= */
+.tap-to-call-hero {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--color-primary, #0891b2);
+  color: #fff;
+  text-decoration: none;
+  font-size: 18px;
+  font-weight: 700;
+  font-family: var(--font-heading);
+  padding: 16px 32px;
+  border-radius: 50px;
+  box-shadow: 0 4px 24px rgba(8, 145, 178, 0.38);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  letter-spacing: 0.01em;
+}
+
+.tap-to-call-hero:hover,
+.tap-to-call-hero:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(8, 145, 178, 0.45);
+}
+
+.tap-to-call-hero:active {
+  transform: translateY(0);
+}
+
+.tap-to-call-pulse {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 50%;
+  animation: pulse-ring 1.8s ease-in-out infinite;
+  flex-shrink: 0;
+}
+
+@keyframes pulse-ring {
+  0%   { box-shadow: 0 0 0 0   rgba(255,255,255,0.5); }
+  70%  { box-shadow: 0 0 0 10px rgba(255,255,255,0); }
+  100% { box-shadow: 0 0 0 0   rgba(255,255,255,0); }
+}
+

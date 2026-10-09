@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import { Inter, Manrope } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 import { BookingProvider } from "../context/BookingContext";
 import SmoothScroll from "../components/SmoothScroll";
+import StickyBar from "../components/StickyBar";
 
 const inter = Inter({
   variable: "--font-body",
@@ -437,8 +439,23 @@ export default async function RootLayout({
         />
       </head>
       <body>
+        {/* Google tag (gtag.js) — loaded on every page */}
+        <Script
+          src="https://www.googletagmanager.com/gtag/js?id=AW-804627233"
+          strategy="afterInteractive"
+        />
+        <Script id="gtag-init" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            window.gtag = gtag;
+            gtag('js', new Date());
+            gtag('config', 'AW-804627233');
+          `}
+        </Script>
         <BookingProvider>
           <SmoothScroll>{children}</SmoothScroll>
+          <StickyBar />
         </BookingProvider>
       </body>
     </html>

@@ -3,6 +3,7 @@
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { useBooking } from "../context/BookingContext";
+import { trackCall, trackWhatsApp } from "../lib/track";
 
 export default function Footer() {
   const { openBooking, openPrivacy } = useBooking();
@@ -163,6 +164,7 @@ export default function Footer() {
                     href="tel:+919846918974"
                     className="footer-contact-link"
                     style={{ color: "inherit", textDecoration: "none" }}
+                    onClick={trackCall}
                   >
                     <div className="footer-contact-icon">
                       <svg
@@ -178,10 +180,10 @@ export default function Footer() {
                     </div>
                   </a>
                   <div style={{ display: "flex", flexDirection: "column", gap: "var(--space-xs)" }}>
-                    <a href="tel:+919846918974" className="footer-contact-text footer-contact-link">
+                    <a href="tel:+919846918974" className="footer-contact-text footer-contact-link" onClick={trackCall}>
                       +91 98469 18974
                     </a>
-                    <a href="tel:+918108107271" className="footer-contact-text footer-contact-link">
+                    <a href="tel:+918108107271" className="footer-contact-text footer-contact-link" onClick={trackCall}>
                       +91 81081 07271
                     </a>
                   </div>
