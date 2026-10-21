@@ -71,7 +71,7 @@ export default function ElamakkaraBookNowClient() {
                 margin: "0 0 32px",
               }}
             >
-              Opposite More Supermarket, Punnackal, Elamakkara · Mon–Sat 10 AM–7:30 PM
+              Opposite More Supermarket, Punnackal, Elamakkara · Mon–Fri 10 AM–1:30 PM & 4:30–8 PM · Sat 10 AM–7:30 PM
             </p>
 
             {/* ── TAP-TO-CALL (above the fold) ── */}
@@ -145,7 +145,7 @@ export default function ElamakkaraBookNowClient() {
             <span>📍 Elamakkara, Kochi 682026</span>
             <span>⭐ 4.9 · 868 reviews on JustDial</span>
             <span>🦷 7 dental specialists</span>
-            <span>🕙 Mon–Sat · 10 AM–7:30 PM</span>
+            <span>🕙 Mon–Fri 10 AM–1:30 PM & 4:30–8 PM · Sat 10 AM–7:30 PM</span>
           </div>
         </div>
 

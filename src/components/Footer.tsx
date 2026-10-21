@@ -231,7 +231,9 @@ export default function Footer() {
                     </svg>
                   </div>
                   <span className="footer-contact-text">
-                    Mon to Sat — 10:00 AM to 7:30 PM
+                    Mon–Fri — 10:00 AM–1:30 PM &amp; 4:30 PM–8:00 PM
+                    <br />
+                    Saturday — 10:00 AM–7:30 PM
                     <br />
                     Sunday — Closed
                   </span>

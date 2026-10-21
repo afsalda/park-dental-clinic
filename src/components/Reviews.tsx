@@ -105,13 +105,6 @@ const practoReviewsList: PractoReviewItem[] = [
     text: "Exceptional care for senior citizens. My father got his complete dentures made here. They fit comfortably, and he can eat without any issues now.",
   },
   {
-    author: "Tessa Antony",
-    time: "4 months ago",
-    rating: 5,
-    treatment: "Cosmetic Dentistry / Smile Designing",
-    text: "Dr. Parvathy Raj transformed my smile with composite bonding. She is very skilled and took her time to ensure it looked perfect. Highly recommended!",
-  },
-  {
     author: "Nikhil Raj",
     time: "4 months ago",
     rating: 5,

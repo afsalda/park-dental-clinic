@@ -22,7 +22,7 @@ const homeFaqs = [
   {
     question: "Where is Park Dental Clinic located?",
     answer:
-      "Park Dental Clinic is located at Ground floor, opposite to More Supermarket, Punnackal, Elamakkara, Kochi, Kerala 682026, India. The clinic is open Monday to Saturday from 10:00 AM to 7:30 PM.",
+      "Park Dental Clinic is located at Ground floor, opposite to More Supermarket, Punnackal, Elamakkara, Kochi, Kerala 682026, India. The clinic is open Monday to Friday 10:00 AM\u20131:30 PM and 4:30 PM\u20138:00 PM, Saturday 10:00 AM\u20137:30 PM, and closed on Sunday.",
   },
   {
     question: "How do I book an appointment at Park Dental Clinic?",

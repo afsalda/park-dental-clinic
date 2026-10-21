@@ -21,33 +21,33 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
-  title: "Park Dental Clinic — Premium Dental Care in Kochi, Kerala",
+  title: "Park Dental Clinic \u2013 Dr. Monish Krishnan | Elamakkara, Kochi",
   description:
-    "Park Dental Clinic offers premium dental implants, cosmetic dentistry, orthodontics, and family dental care in Kochi, Kerala. Led by Dr. Monish with 20+ years of experience.",
+    "Park Dental Clinic \u2013 Dr. Monish in Elamakkara, Kochi provides dental implants, root canal treatment, cosmetic dentistry, teeth whitening, braces, aligners and preventive dental care.",
   keywords:
     "dentist kochi, dental clinic kerala, dental implants, cosmetic dentistry, teeth whitening, braces, root canal, family dentist",
   authors: [{ name: "Park Dental Clinic" }],
   alternates: {
-    canonical: "https://www.parkdentalclinics.co.in",
+    canonical: "https://www.parkdentalclinics.co.in/",
   },
   openGraph: {
     type: "website",
-    title: "Park Dental Clinic — Premium Dental Care in Kochi, Kerala",
+    title: "Park Dental Clinic – Dr. Monish Krishnan | Elamakkara, Kochi",
     description:
       "Experienced specialists, modern technology, and compassionate dental care for your entire family. Book your consultation today.",
-    url: "https://www.parkdentalclinics.co.in",
+    url: "https://www.parkdentalclinics.co.in/",
     images: [
       {
         url: "https://www.parkdentalclinics.co.in/images/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Park Dental Clinic — Premium Dental Care in Kochi, Kerala",
+        alt: "Park Dental Clinic – Dr. Monish Krishnan | Elamakkara, Kochi",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Park Dental Clinic — Premium Dental Care in Kochi, Kerala",
+    title: "Park Dental Clinic – Dr. Monish Krishnan | Elamakkara, Kochi",
     description:
       "Experienced specialists, modern technology, and compassionate dental care for your entire family.",
     images: ["https://www.parkdentalclinics.co.in/images/og-image.png"],
@@ -60,12 +60,12 @@ const jsonLd = {
     {
       "@type": "Organization",
       "@id": "https://www.parkdentalclinics.co.in/#organization",
-      "name": "Park Dental Clinic",
+      "name": "Park Dental Clinic - Dr.Monish",
       "url": "https://www.parkdentalclinics.co.in/",
       "logo": "https://www.parkdentalclinics.co.in/logo.png",
       "email": "parkdentalclinicdrmonish@gmail.com",
-      "telephone": ["+91 98469 18974", "+91 81081 07271"],
-      "foundingDate": "2015",
+      "telephone": ["+91 81081 07271", "+91 98469 18974"],
+      "foundingDate": "2006-01-02",
       "description": "Premium multi-specialty dental clinic in Kochi, Kerala offering dental implants, cosmetic dentistry, root canal therapy, teeth whitening, braces and aligners, and family dental care. 4.9 rating with 868 reviews on JustDial.",
       "address": {
         "@type": "PostalAddress",
@@ -76,7 +76,7 @@ const jsonLd = {
         "addressCountry": "IN"
       },
       "sameAs": [
-        "https://www.google.com/maps/place/Park+Dental+Clinic/@9.9816,76.3194,17z"
+        "https://maps.google.com/maps?cid=1469271675594098994"
       ],
       "employee": [
         {
@@ -138,13 +138,14 @@ const jsonLd = {
     {
       "@type": "MedicalClinic",
       "@id": "https://www.parkdentalclinics.co.in/#clinic",
-      "name": "Park Dental Clinic",
+      "name": "Park Dental Clinic - Dr.Monish",
       "url": "https://www.parkdentalclinics.co.in/",
       "description": "Premium multi-specialty dental clinic in Kochi, Kerala with seven specialists offering dental implants, cosmetic dentistry, root canal therapy, teeth whitening, braces and aligners, and family dental care.",
       "image": "https://www.parkdentalclinics.co.in/clinic-image.jpg",
       "priceRange": "$$",
-      "telephone": "+91 98469 18974",
+      "telephone": ["+91 81081 07271", "+91 98469 18974"],
       "email": "parkdentalclinicdrmonish@gmail.com",
+      "foundingDate": "2006-01-02",
       "address": {
         "@type": "PostalAddress",
         "streetAddress": "Ground floor, opposite to More Supermarket, Punnackal, Elamakkara",
@@ -155,13 +156,29 @@ const jsonLd = {
       },
       "geo": {
         "@type": "GeoCoordinates",
-        "latitude": "9.9816",
-        "longitude": "76.3194"
+        "latitude": "10.0192",
+        "longitude": "76.2902"
       },
+      "sameAs": [
+        "https://maps.google.com/maps?cid=1469271675594098994"
+      ],
+      "hasMap": "https://maps.google.com/maps?cid=1469271675594098994",
       "openingHoursSpecification": [
         {
           "@type": "OpeningHoursSpecification",
-          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+          "opens": "10:00",
+          "closes": "13:30"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+          "opens": "16:30",
+          "closes": "20:00"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Saturday"],
           "opens": "10:00",
           "closes": "19:30"
         }
@@ -263,7 +280,7 @@ const jsonLd = {
           "name": "Where is Park Dental Clinic located?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Park Dental Clinic is located at Ground floor, opposite to More Supermarket, Punnackal, Elamakkara, Kochi, Kerala 682026, India. The clinic is open Monday to Saturday from 10:00 AM to 7:30 PM."
+            "text": "Park Dental Clinic is located at Ground floor, opposite to More Supermarket, Punnackal, Elamakkara, Kochi, Kerala 682026, India. The clinic is open Monday to Friday 10:00 AM\u20131:30 PM and 4:30 PM\u20138:00 PM, Saturday 10:00 AM\u20137:30 PM, and closed on Sunday."
           }
         },
         {

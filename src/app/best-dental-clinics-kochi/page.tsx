@@ -655,7 +655,7 @@ export default function BestDentalClinicsKochiPage() {
               <div className="article-faq-item">
                 <h3 className="article-faq-question">Do any dental clinics in Kochi offer emergency dental care?</h3>
                 <p className="article-faq-answer">
-                  Dental Point explicitly offers emergency and walk-in appointments with a reserved operatory. Most other clinics, including Park Dental Clinic, require booked appointments but can accommodate urgent cases during operating hours. It is best to call ahead for any dental emergency. Park Dental Clinic is open Monday to Saturday, 10:00 AM to 7:30 PM.
+                  Dental Point explicitly offers emergency and walk-in appointments with a reserved operatory. Most other clinics, including Park Dental Clinic, require booked appointments but can accommodate urgent cases during operating hours. It is best to call ahead for any dental emergency. Park Dental Clinic is open Monday to Friday 10:00 AM–1:30 PM and 4:30 PM–8:00 PM, Saturday 10:00 AM–7:30 PM, and closed on Sunday.
                 </p>
               </div>
 
