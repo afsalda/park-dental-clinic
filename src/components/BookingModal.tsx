@@ -5,8 +5,8 @@ import { useBooking } from "../context/BookingContext";
 import { IconTooth, IconCheck, IconChevronLeft, IconChevronRight, IconStethoscope, IconUser, IconCalendar, IconArrowLeft, IconArrowRight } from "./Icons";
 import { trackWhatsApp } from "../lib/track";
 // NOTE: trackBookingForm (label bbZkCPKY5ZUdEKHG1v8C) is intentionally NOT imported here.
-// This site has no real backend booking submission on the callback path — it only shows a
-// success toast. The booking conversion must only fire after a verified server-side success.
+// This site has no real backend booking submission on the callback path.
+// The booking conversion must only fire after a verified server-side success.
 // Until a real booking API is wired up, the conversion stays unfired to avoid false signals.
 
 interface ServiceItem {
@@ -79,6 +79,7 @@ export default function BookingModal() {
   const [redirectCountdown, setRedirectCountdown] = useState(5);
 
   const executeRedirect = useCallback((type: "wa" | "cb") => {
+    trackWhatsApp();
     closeBooking();
     setRedirectType(null);
 
@@ -328,13 +329,11 @@ export default function BookingModal() {
 
   const doWA = () => {
     if (!validateDetails()) return;
-    trackWhatsApp();
     setRedirectType("wa");
   };
 
   const doCB = () => {
     if (!validateDetails()) return;
-    trackWhatsApp();
     setRedirectType("cb");
   };
 

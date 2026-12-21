@@ -468,6 +468,7 @@ export default async function RootLayout({
             window.gtag = gtag;
             gtag('js', new Date());
             gtag('config', 'AW-804627233');
+            gtag('config', 'G-ZWYN1K52F0');
           `}
         </Script>
         <BookingProvider>

@@ -18,9 +18,9 @@ const ADS_ID = "AW-804627233";
 const WHATSAPP_LABEL = "_lONCI2b3JUdEKHG1v8C";
 const BOOKING_FORM_LABEL = "bbZkCPKY5ZUdEKHG1v8C";
 
-// Website phone-number clicks "Click to call" conversion label:
-// Set to null until provided. Do NOT use "Calls from ads" for website links.
-const CALL_CONVERSION_LABEL: string | null = null;
+// Website phone-link clicks use the existing Google Ads "Click to call" action.
+// This measures a click, not an answered or qualified call.
+const CALL_CONVERSION_LABEL = "u3n0CKWYvJUdEKHG1v8C";
 
 interface ConversionParams {
   send_to: string;
@@ -44,14 +44,11 @@ function fire(label: string, extraParams?: Record<string, unknown>): void {
 }
 
 /**
- * Fire when the user clicks any website phone link (e.g. tel:8108107271).
- * Only fires if the website "Click to call" conversion label is available.
- * Intentionally does NOT fire until that label is provided.
+ * Fire when the user clicks a website phone link wired to this helper.
+ * This is a phone-link click, not confirmation that a call connected.
  */
 export function trackCall(): void {
-  if (CALL_CONVERSION_LABEL) {
-    fire(CALL_CONVERSION_LABEL);
-  }
+  fire(CALL_CONVERSION_LABEL);
 }
 
 /**
