@@ -3,7 +3,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { useBooking } from "../context/BookingContext";
 import { IconTooth, IconCheck, IconChevronLeft, IconChevronRight, IconStethoscope, IconUser, IconCalendar, IconArrowLeft, IconArrowRight } from "./Icons";
-import { trackWhatsApp } from "../lib/track";
+import { trackBookingForm, trackWhatsApp } from "../lib/track";
 // NOTE: trackBookingForm (label bbZkCPKY5ZUdEKHG1v8C) is intentionally NOT imported here.
 // This site has no real backend booking submission on the callback path.
 // The booking conversion must only fire after a verified server-side success.
@@ -74,6 +74,10 @@ export default function BookingModal() {
   const [patientName, setPatientName] = useState("");
   const [patientPhone, setPatientPhone] = useState("");
   const [patientNotes, setPatientNotes] = useState("");
+  const [consent, setConsent] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [submissionError, setSubmissionError] = useState("");
+  const enquiryEnabled = process.env.NEXT_PUBLIC_PARK_DENTAL_ENQUIRY_ENABLED === "true";
 
   const [redirectType, setRedirectType] = useState<"wa" | "cb" | null>(null);
   const [redirectCountdown, setRedirectCountdown] = useState(5);
@@ -327,14 +331,50 @@ export default function BookingModal() {
     return true;
   };
 
-  const doWA = () => {
+  const submitEnquiry = async (method: "wa" | "cb") => {
     if (!validateDetails()) return;
-    setRedirectType("wa");
+    if (!enquiryEnabled) {
+      setRedirectType(method);
+      return;
+    }
+    if (!consent) {
+      setSubmissionError("Please agree to send your enquiry to the clinic.");
+      return;
+    }
+    if (submitting) return;
+    setSubmitting(true);
+    setSubmissionError("");
+    try {
+      const search = new URLSearchParams(window.location.search);
+      const response = await fetch("/api/enquiries", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: patientName.trim(),
+          phone: patientPhone.trim(),
+          service: bkSvc,
+          doctor: bkDoc,
+          date: bkDate,
+          time: bkTime,
+          notes: patientNotes.trim(),
+          method: method === "wa" ? "whatsapp" : "callback",
+          consent,
+          attribution: Object.fromEntries(["gclid", "utm_source", "utm_medium", "utm_campaign"].map((key) => [key, search.get(key)])),
+        }),
+      });
+      if (!response.ok) throw new Error("Submission failed");
+      trackBookingForm();
+      setRedirectType(method);
+    } catch {
+      setSubmissionError("We could not save your enquiry. Please call the clinic or try again.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
+  const doWA = () => { void submitEnquiry("wa"); };
   const doCB = () => {
-    if (!validateDetails()) return;
-    setRedirectType("cb");
+    void submitEnquiry("cb");
   };
 
   let summaryDateObj = null;
@@ -880,6 +920,13 @@ export default function BookingModal() {
                   value={patientNotes}
                   onChange={(e) => setPatientNotes(e.target.value)}
                 ></textarea>
+                {enquiryEnabled && (
+                  <label style={{ display: "block", fontSize: "12px", marginBottom: "12px" }}>
+                    <input type="checkbox" checked={consent} onChange={(event) => setConsent(event.target.checked)} />{" "}
+                    Send my details to Park Dental Clinic so they can contact me about this request.
+                  </label>
+                )}
+                {submissionError && <p role="alert" style={{ color: "#b42318", fontSize: "12px" }}>{submissionError}</p>}
 
                 <span className="sec-lbl">Booking summary</span>
                 <div
@@ -1026,13 +1073,13 @@ export default function BookingModal() {
                 className="wa-actions-container"
                 style={{ flex: 1, display: "flex", flexDirection: "column", gap: 0 }}
               >
-                <button className="btn-wa" id="bwa" onClick={doWA}>
+                <button className="btn-wa" id="bwa" onClick={doWA} disabled={submitting}>
                   <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                     <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.455L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.413 9.863-9.847.001-2.63-1.019-5.101-2.872-6.958-1.85-1.856-4.322-2.874-6.941-2.875-5.44.001-9.866 4.417-9.87 9.851-.001 1.776.477 3.51 1.385 5.048L2.013 21.75l6.096-1.597z" />
                   </svg>
                   Book via WhatsApp
                 </button>
-                <button className="btn-cb" id="bcb" onClick={doCB}>
+                <button className="btn-cb" id="bcb" onClick={doCB} disabled={submitting}>
                   Request a callback instead
                 </button>
               </div>
